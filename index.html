@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day 🌹</title>
+    <style>
+        body { 
+            margin: 0; 
+            height: 100vh; 
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-family: Arial, sans-serif; 
+            color: white; 
+            overflow: hidden; 
+        }
+        .box { 
+            background: #111; 
+            padding: 25px; 
+            border-radius: 20px; 
+            text-align: center; 
+            width: 90%; 
+            max-width: 350px; 
+            box-shadow: 0 0 30px rgba(255,0,100,0.3); 
+            border: 1px solid #333; 
+        }
+        h1 { color: #ff4d6d; font-size: 26px; margin-bottom: 10px; }
+        p { font-size: 16px; line-height: 1.5; margin-bottom: 20px; }
+        .btn-container { display: flex; flex-direction: column; gap: 12px; }
+        button { 
+            padding: 14px; 
+            border: none; 
+            border-radius: 30px; 
+            background: #ff4d6d; 
+            color: white; 
+            font-size: 15px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        button:active { transform: scale(0.95); }
+        .media { 
+            display: none; 
+            width: 100%; 
+            margin-top: 20px; 
+            border-radius: 15px; 
+            border: 2px solid #ff4d6d; 
+            max-height: 280px; 
+            object-fit: contain; 
+            background: #000; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Happy Rose Day 🌹</h1>
+    <p>Roses are red,<br>Tulips are cute 😉<br><br>Let’s play <b>ringa ringa roses</b><br>on the bed 🌚</p>
+    
+    <div class="btn-container">
+        <button onclick="show('pic')">Meri Photo Dekho ❤️</button>
+        <button onclick="show('vid')">Special Video 🔥</button>
+    </div>
+
+    <img id="pic" class="media" src="Roseday.png">
+    
+    <video id="vid" class="media" controls>
+        <source src="Rosedayy.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<script>
+    function show(id) {
+        // Hide everything
+        document.getElementById('pic').style.display = 'none';
+        document.getElementById('vid').style.display = 'none';
+        document.getElementById('vid').pause();
+        
+        // Show selected
+        let el = document.getElementById(id);
+        el.style.display = 'block';
+        if(id === 'vid') {
+            el.currentTime = 0;
+            el.play().catch(function(error) {
+                console.log("Play blocked, waiting for user interaction.");
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
